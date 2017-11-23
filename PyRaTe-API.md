@@ -15,7 +15,9 @@ The token is provided by `register` or `login` routes.
     * [logout 🔒](PyRaTe-API#logout-)
 * [Algorithmes](PyRaTe-API#algorithmes)
     * [get algoritmes](PyRaTe-API#get-algoritmes)
-* Categories
+* [Categories](PyRaTe-API#categories)
+    * [get categories](PyRaTe-API#get-categories)
+    * [get a categorie](PyRaTe-API#get-a-category)
 * Corpus
 * Train
 * Generate
@@ -223,6 +225,66 @@ _**Responses**_
     "status": "success"
 }
 ``` 
+
+# Categories
+## get categories
+_**Description**_ : _List all categories_  
+**[GET]**  `/api/categories`
+
+_**Parameters**_  
+_None_
+
+_**Responses**_
+* 200
+```
+{
+    "data": {
+        "categories": [
+            {
+                "id": 1,
+                "label": "romans"
+            },
+            {
+                "id": 2,
+                "label": "articles"
+            },
+            {
+                "id": 3,
+                "label": "rapports"
+            }
+        ]
+    },
+    "status": "success"
+}
+``` 
+## get a category
+_**Description**_ : _Get a category from an id_  
+**[GET]**  `/api/categories/{catId}`
+
+_**Parameters**_  
+
+| Name   | Type    | Description |
+| ------ | ------- | ----------- |
+| cat Id | integer | Category ID |
+
+_**Responses**_
+* 200 : 
+```
+{
+    "data": {
+        "label": "romans"
+    },
+    "status": "success"
+}
+```   
+* 404
+```
+{
+    "message": "Category does not exist",
+    "status": "fail"
+}
+```
+
 
 # Others
 ## ping
