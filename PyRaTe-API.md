@@ -6,6 +6,8 @@
     * [get a user](PyRaTe-API#get-a-user)
 * [Authentication](PyRaTe-API#authentication)
     * [register](PyRaTe-API#register)
+    * [login](PyRaTe-API#login)
+    * [logout](PyRaTe-API#logout)
 * Algorithmes
 * Categories
 * Corpus
@@ -19,7 +21,7 @@
 # Users
 ## get users
 _**Description**_ : _List all users_  
-:unlock: **[GET]**  `/api/users`
+**[GET]**  `/api/users`
 
 _**Parameters**_  
 _None_
@@ -44,7 +46,7 @@ _**Responses**_
 
 ## get a user
 _**Description**_ : _Get a user from an id_  
-:unlock: **[GET]**  `/api/users/{userId}`
+**[GET]**  `/api/users/{userId}`
 
 _**Parameters**_  
 
@@ -75,7 +77,7 @@ _**Responses**_
 # Authentication
 ## register
 _**Description**_ : _Register a user_  
-:unlock: **[GET]**  `/api/auth/register`
+ **[GET]**  `/api/auth/register`
 
 _**Parameters**_  
 
@@ -111,11 +113,85 @@ _**Responses**_
     "status": "error"
 }
 ```
+
+## login
+_**Description**_ : _Log in_  
+**[GET]**  `/api/auth/login`
+
+_**Parameters**_  
+
+| Name     | Type    | Description   |
+| ------   | ------- | ------------- |
+| email    | string  | User e-mail   |
+| password | string  | User password |
+
+_**Responses**_
+* 200 : 
+```
+{
+    "auth_token": "-- JWT --",
+    "message": "Successfully logged in.",
+    "status": "success"
+}
+```   
+* 400 : Invalid payload
+```
+{
+    "message": "Invalid payload.",
+    "status": "error"
+}
+```
+* 404 : User does not exist
+```
+{
+    "message": "User does not exist.",
+    "status": "error"
+}
+```
+500 : 
+```
+{
+    "message": "Try again",
+    "status": "error"
+}
+```   
+
+## logout
+_**Description**_ : _Log out_  
+:lock: **[GET]**  `/api/auth/logout`
+
+_**Parameters**_  
+
+_None_
+
+_**Responses**_
+* 200 : 
+```
+{
+    "message": "Successfully logged out.",
+    "status": "success"
+}
+```   
+* 401 : Invalid payload
+```
+{
+    "message": "Signature expired. Please log in again.",
+    "status": "error"
+}
+```
+* 403 : User does not exist
+```
+{
+    "message": "Provide a valid auth token.",
+    "status": "error"
+}
+```
+  
     
 # Others
 ## ping
 _**Description**_ : _Just a sanity check_  
-:unlock: **[GET]**  `/api/ping`
+**[GET]**  `/api/ping`
 
 _**Parameters**_  
 
