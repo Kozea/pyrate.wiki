@@ -111,7 +111,8 @@ _**Responses**_
     "status": "success"
 }
 ```   
-* 400 : 
+* 400 :  
+  
 ➡ User already exists
 ```
 {
@@ -263,6 +264,7 @@ _**Responses**_
     "status": "success"
 }
 ``` 
+
 ## get a category
 _**Description**_ : _Get a category from an id_  
 **[GET]**  `/api/categories/{catId}`
@@ -310,7 +312,7 @@ _**Responses**_
 }
 ```   
 * 400 :
-
+  
 ➡ Category already exists
 ```
 {
@@ -458,7 +460,7 @@ _**Responses**_
 }
 ```   
 * 400 :
-
+  
 ➡ Invalid payload
 ```
 {
@@ -556,6 +558,7 @@ _**Responses**_
 }
 ```  
 * 400 :   
+  
 ➡ Selected algorithm does not exist
 ```
 {
@@ -607,7 +610,8 @@ _**Responses**_
     "status": "success"
 }
 ```  
-* 400 : 
+* 400 :   
+  
 ➡ Selected algorithm does not exist
 ```
 {
