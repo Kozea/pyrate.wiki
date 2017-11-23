@@ -12,7 +12,7 @@ The token is provided by `register` or `login` routes.
 * [Authentication](PyRaTe-API#authentication)
     * [register](PyRaTe-API#register)
     * [login](PyRaTe-API#login)
-    * [logout 🔒](PyRaTe-API#logout-lock)
+    * [logout 🔒](PyRaTe-API#logout-)
 * [Algorithmes](PyRaTe-API#algorithmes)
     * [get algoritmes](PyRaTe-API#get-algoritmes)
 * Categories
@@ -162,7 +162,7 @@ _**Responses**_
 }
 ```   
 
-## logout :lock: 
+## logout 🔒
 _**Description**_ : _Log out_  
 **[GET]**  `/api/auth/logout`
 
