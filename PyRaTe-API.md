@@ -349,11 +349,12 @@ _**Responses**_
 }
 ```
 * 401
+```
 {
     "message": "You do not have permission to delete this category.",
     "status": "error"
 }
-
+```
 * 404
 ```
 {
