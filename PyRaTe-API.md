@@ -10,7 +10,8 @@
 * Corpus
 * Train
 * Generate
-* Others
+* [Others](PyRaTe-API#others)
+    * [ping](PyRaTe-API#ping)
 
 ***
 
@@ -20,7 +21,7 @@ _**Description**_ : _List all users_
 **[GET]**  `/api/users`
 
 _**Parameters**_  
-none
+_None_
 
 _**Responses**_
 * 200
@@ -51,7 +52,7 @@ _**Parameters**_
 | userId | integer | User ID     |
 
 _**Responses**_
-* 200
+* 200 : 
 ```
 {
     "data": {
@@ -62,5 +63,28 @@ _**Responses**_
     "status": "success"
 }
 ```   
+* 404
+```
+{
+    "message": "User does not exist",
+    "status": "fail"
+}
+```
 
+# Others
+## ping
+_**Description**_ : _Just a sanity check_  
+**[GET]**  `/api/ping`
 
+_**Parameters**_  
+
+_None_
+
+_**Responses**_
+* 200 : 
+```
+{
+    "message": "pong!",
+    "status": "success"
+}
+```   
