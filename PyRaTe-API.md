@@ -20,6 +20,7 @@ Some routes need an authorization (🔒):
     * [get categories](PyRaTe-API#get-categories)
     * [get a category](PyRaTe-API#get-a-category)
     * [add a category 🔒](PyRaTe-API#add-a-category-)
+    * [update a category 🔒](PyRaTe-API#update-a-category-)
     * [delete a category 🔒](PyRaTe-API#delete-a-category-)
 * Corpus
 * Train
@@ -319,6 +320,47 @@ _**Responses**_
 ```
 {
     "message": "Invalid payload.",
+    "status": "error"
+}
+```
+
+## update a category 🔒
+_**Description**_ : _update a category_  
+ **[PUT]**  `/api/categories/{catId}`
+
+_**Parameters**_  
+
+| Name            | Type    | Description     |
+| --------------- | ------- | --------------- |
+| catId _(path)_  | integer | Category ID     |
+| label _(body)_  | string  | Category  label |
+
+_**Responses**_
+* 200
+```
+{
+    "message": "Category was updated!",
+    "status": "success"
+}
+```   
+* 400
+```
+{
+    "message": "Invalid payload.",
+    "status": "error"
+}
+```
+* 401
+```
+{
+    "message": "You do not have permission to delete this category.",
+    "status": "error"
+}
+```
+* 404
+```
+{
+    "message": "Category 4 does not exist.",
     "status": "error"
 }
 ```
