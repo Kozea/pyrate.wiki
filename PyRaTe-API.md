@@ -22,12 +22,12 @@ Some routes need an authorization (🔒):
     * [add a category 🔒](PyRaTe-API#add-a-category-)
     * [update a category 🔒](PyRaTe-API#update-a-category-)
     * [delete a category 🔒](PyRaTe-API#delete-a-category-)
-* Corpus
+* [Corpus](PyRaTe-API#corpus)
     * [get corpus](PyRaTe-API#get-corpus)
     * [add a corpus text 🔒](PyRaTe-API#add-a-corpus-text-)
     * [delete a corpus text 🔒](PyRaTe-API#delete-a-corpus-text-)
-* Train
-* Generate
+* [Train](PyRaTe-API#train)
+* [Generate](PyRaTe-API#generate)
 * [Others](PyRaTe-API#others)
     * [ping](PyRaTe-API#ping)
 
@@ -503,7 +503,7 @@ _**Parameters**_
 
 | Name     | Type    | Description   |
 | ------   | ------- | ------------- |
-| textId   | integer | Category ID   |
+| textId   | integer | text ID       |
 
 _**Responses**_
 * 200
@@ -532,6 +532,122 @@ _**Responses**_
 {
     "message": "Text 4 does not exist.",
     "status": "error"
+}
+```
+
+# Train
+_**Description**_ : _train the select model for a selected category_  
+**[POST]**  `/api/train`
+
+_**Parameters**_  
+
+| Name          | Type    | Description                  |
+| ------------- | ------- | ---------------------------- |
+| algo          | string  | Name of selected algorithm   |
+| category_id   | integer | Category ID                  |
+
+
+_**Responses**_
+* 200
+```
+{
+    "message": "'Model \"markovify\" trained. You can now generate texts.'",
+    "status": "sucess"
+}
+```  
+* 400 :   
+➡ Selected algorithm does not exist
+```
+{
+    "message": "Selected algorithm does not exist.",
+    "status": "error"
+}
+```  
+➡ Selected category does not exist
+```
+{
+    "message": "Selected category does not exist.",
+    "status": "error"
+}
+```  
+➡ Invalid payload
+```
+{
+    "message": "Invalid payload.",
+    "status": "error"
+}
+```
+* 500
+```
+{
+    "message": "Failed during model training. Please verify corpus texts.'",
+    "status": "fail"
+}
+```
+
+# Generate
+_**Description**_ : _generate a text by the selected model for a selected category_  
+**[POST]**  `/api/generate`
+
+_**Parameters**_  
+
+| Name          | Type    | Description                  |
+| ------------- | ------- | ---------------------------- |
+| algo          | string  | Name of selected algorithm   |
+| category_id   | integer | Category ID                  |
+
+
+_**Responses**_
+* 200
+```
+{
+    "data": {
+        "text": " -- generate text -- "
+    },
+    "status": "success"
+}
+```  
+* 400 : 
+➡ Selected algorithm does not exist
+```
+{
+    "message": "Selected algorithm does not exist.",
+    "status": "error"
+}
+```  
+➡ Selected category does not exist
+```
+{
+    "message": "The model is not trained. Please train it and retry.",
+    "status": "error"
+}
+```  
+➡ The model is not trained
+```
+{
+    "message": "The model is not trained. Please train it and retry.",
+    "status": "fail"
+}
+```
+➡ No result
+```
+{
+    "message": "No result, maybe the model must be re-trained.",
+    "status": "fail"
+}
+```  
+➡ Invalid payload
+```
+{
+    "message": "Invalid payload.",
+    "status": "error"
+}
+```
+* 500
+```
+{
+    "message": "Failed during model training. Please verify corpus texts.'",
+    "status": "fail"
 }
 ```
 
