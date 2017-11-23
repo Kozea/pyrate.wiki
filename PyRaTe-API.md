@@ -3,8 +3,8 @@
 All data is sent and received as JSON.  
   
 Some routes need an authorization (🔒):  
-* The **Authorization** header value should be `Bearer <JWT>`.  
-* The token is provided by `register` or `login` routes.
+➡ The **Authorization** header value should be `Bearer <JWT>`.  
+➡ The token is provided by `register` or `login` routes.
 
 # API
 * [Users](PyRaTe-API#users)
