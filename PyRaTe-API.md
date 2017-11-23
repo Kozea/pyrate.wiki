@@ -20,6 +20,7 @@ Some routes need an authorization (🔒):
     * [get categories](PyRaTe-API#get-categories)
     * [get a category](PyRaTe-API#get-a-category)
     * [add a category 🔒](PyRaTe-API#add-a-category-)
+    * [delete a category 🔒](PyRaTe-API#delete-a-category-)
 * Corpus
 * Train
 * Generate
@@ -98,7 +99,7 @@ _**Parameters**_
 | password | string  | User password |
 
 _**Responses**_
-* 201 : 
+* 201
 ```
 {
     "auth_token": "-- JWT --",
@@ -107,7 +108,6 @@ _**Responses**_
 }
 ```   
 * 400 : 
-
 ➡ User already exists
 ```
 {
@@ -136,7 +136,7 @@ _**Parameters**_
 | password | string  | User password |
 
 _**Responses**_
-* 200 : 
+* 200
 ```
 {
     "auth_token": "-- JWT --",
@@ -144,21 +144,21 @@ _**Responses**_
     "status": "success"
 }
 ```   
-* 400 : Invalid payload
+* 400
 ```
 {
     "message": "Invalid payload.",
     "status": "error"
 }
 ```
-* 404 : User does not exist
+* 404
 ```
 {
     "message": "User does not exist.",
     "status": "error"
 }
 ```
-* 500 : 
+* 500
 ```
 {
     "message": "Try again",
@@ -175,21 +175,21 @@ _**Parameters**_
 _None_
 
 _**Responses**_
-* 200 : 
+* 200
 ```
 {
     "message": "Successfully logged out.",
     "status": "success"
 }
 ```   
-* 401 : Signature expired
+* 401
 ```
 {
     "message": "Signature expired. Please log in again.",
     "status": "error"
 }
 ```
-* 403 : User does not exist
+* 403
 ```
 {
     "message": "Provide a valid auth token.",
@@ -270,7 +270,7 @@ _**Parameters**_
 | cat Id | integer | Category ID |
 
 _**Responses**_
-* 200 : 
+* 200
 ```
 {
     "data": {
@@ -298,14 +298,14 @@ _**Parameters**_
 | private  | boolean | Is a private category (not used for now) |
 
 _**Responses**_
-* 201 : 
+* 201
 ```
 {
     "message": "\"romans\" was added!",
     "status": "success"
 }
 ```   
-* 400 : 
+* 400 :
 
 ➡ Category already exists
 ```
@@ -319,6 +319,45 @@ _**Responses**_
 ```
 {
     "message": "Invalid payload.",
+    "status": "error"
+}
+```
+
+## delete a category 🔒
+_**Description**_ : _Delete a category_  
+ **[DELETE]**  `/api/categories/{catId}`
+
+_**Parameters**_  
+
+| Name     | Type    | Description   |
+| ------   | ------- | ------------- |
+| catId    | integer | Category ID   |
+
+_**Responses**_
+* 200
+```
+{
+    "message": "Category 4 deleted.",
+    "status": "success"
+}
+```   
+* 400
+```
+{
+    "message": "Invalid payload.",
+    "status": "error"
+}
+```
+* 401
+{
+    "message": "You do not have permission to delete this category.",
+    "status": "error"
+}
+
+* 404
+```
+{
+    "message": "Category 4 does not exist.",
     "status": "error"
 }
 ```
