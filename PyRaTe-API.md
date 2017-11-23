@@ -173,7 +173,7 @@ _**Responses**_
     "status": "success"
 }
 ```   
-* 401 : Invalid payload
+* 401 : Signature expired
 ```
 {
     "message": "Signature expired. Please log in again.",
