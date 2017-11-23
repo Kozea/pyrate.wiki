@@ -8,7 +8,8 @@
     * [register](PyRaTe-API#register)
     * [login](PyRaTe-API#login)
     * [logout](PyRaTe-API#logout)
-* Algorithmes
+* [Algorithmes](PyRaTe-API#algorithmes)
+    * [get algoritmes](PyRaTe-API#get-algoritmes)
 * Categories
 * Corpus
 * Train
@@ -77,7 +78,7 @@ _**Responses**_
 # Authentication
 ## register
 _**Description**_ : _Register a user_  
- **[GET]**  `/api/auth/register`
+ **[POST]**  `/api/auth/register`
 
 _**Parameters**_  
 
@@ -116,7 +117,7 @@ _**Responses**_
 
 ## login
 _**Description**_ : _Log in_  
-**[GET]**  `/api/auth/login`
+**[POST]**  `/api/auth/login`
 
 _**Parameters**_  
 
@@ -148,7 +149,7 @@ _**Responses**_
     "status": "error"
 }
 ```
-500 : 
+* 500 : 
 ```
 {
     "message": "Try again",
@@ -186,8 +187,38 @@ _**Responses**_
     "status": "error"
 }
 ```
-  
-    
+
+# Algoritmes
+## get algoritmes
+_**Description**_ : _List all available algorithmes_  
+**[GET]**  `/api/algorithmes`
+
+_**Parameters**_  
+_None_
+
+_**Responses**_
+* 200
+```
+{
+    "data": {
+        "algorithmes": [
+            {
+                "label": "markovify",
+                "training": {
+                    "category_id": 1,
+                    "last_train": "Thu, 23 Nov 2017 09:51:46 GMT"
+                }
+            },
+            {
+                "label": "MarkovChain",
+                "training": null
+            }
+        ]
+    },
+    "status": "success"
+}
+``` 
+
 # Others
 ## ping
 _**Description**_ : _Just a sanity check_  
