@@ -1,9 +1,10 @@
 **_This page describes the Pyrate API._**
 
 All data is sent and received as JSON.  
-Some routes need an authorization (🔒).  
-The **Authorization** header value should be `Bearer <JWT>`.  
-The token is provided by `register` or `login` routes.
+  
+Some routes need an authorization (🔒):  
+* The **Authorization** header value should be `Bearer <JWT>`.  
+* The token is provided by `register` or `login` routes.
 
 # API
 * [Users](PyRaTe-API#users)
@@ -17,7 +18,8 @@ The token is provided by `register` or `login` routes.
     * [get algoritmes](PyRaTe-API#get-algoritmes)
 * [Categories](PyRaTe-API#categories)
     * [get categories](PyRaTe-API#get-categories)
-    * [get a categorie](PyRaTe-API#get-a-category)
+    * [get a category](PyRaTe-API#get-a-category)
+    * [add a category 🔒](PyRaTe-API#add-a-category-)
 * Corpus
 * Train
 * Generate
@@ -284,7 +286,42 @@ _**Responses**_
     "status": "fail"
 }
 ```
+## add a category 🔒
+_**Description**_ : _Add a category_  
+ **[POST]**  `/api/categories`
 
+_**Parameters**_  
+
+| Name     | Type    | Description                              |
+| ------   | ------- | ---------------------------------------- |
+| label    | string  | Category label                           |
+| private  | boolean | Is a private category (not used for now) |
+
+_**Responses**_
+* 201 : 
+```
+{
+    "message": "\"romans\" was added!",
+    "status": "success"
+}
+```   
+* 400 : 
+
+➡ Category already exists
+```
+{
+    "message": "Sorry. The category \"romans\" already exists.",
+    "status": "fail"
+}
+```
+
+➡ Invalid payload
+```
+{
+    "message": "Invalid payload.",
+    "status": "error"
+}
+```
 
 # Others
 ## ping
