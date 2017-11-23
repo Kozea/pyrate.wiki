@@ -23,6 +23,9 @@ Some routes need an authorization (🔒):
     * [update a category 🔒](PyRaTe-API#update-a-category-)
     * [delete a category 🔒](PyRaTe-API#delete-a-category-)
 * Corpus
+    * [get corpus](PyRaTe-API#get-corpus)
+    * [add a corpus text 🔒](PyRaTe-API#add-a-corpus-text-)
+    * [delete a corpus text 🔒](PyRaTe-API#delete-a-corpus-text-)
 * Train
 * Generate
 * [Others](PyRaTe-API#others)
@@ -401,6 +404,133 @@ _**Responses**_
 ```
 {
     "message": "Category 4 does not exist.",
+    "status": "error"
+}
+```
+
+# Corpus
+## get corpus
+_**Description**_ : _List all corpus text_  
+**[GET]**  `/api/corpus`
+
+_**Parameters**_  
+_None_
+
+_**Responses**_
+* 200
+```
+{
+    "data": {
+        "text": [
+            {
+                "owner": 1,
+                "category_id": 1,
+                "creation_date": "Thu, 23 Nov 2017 09:31:28 GMT",
+                "id": 1,
+                "title": "Les Misérables, Tome 1"
+            }
+        ]
+    },
+    "status": "success"
+}
+``` 
+
+## add a corpus text 🔒
+_**Description**_ : _Add a text to a corpus category_  
+ **[POST]**  `/api/corpus`
+
+_**Parameters** (form data)_  
+* data
+
+| Name     | Type    | Description       |
+| -------- | ------- | ----------------- |
+| catId    | integer | Category ID       |
+| title    | string  | Text title        |
+
+* file
+
+_**Responses**_
+* 201
+```
+{
+    "message": "Text \"Les Misérables, Tome 1\" was added!",
+    "status": "success"
+}
+```   
+* 400 :
+
+➡ Invalid payload
+```
+{
+    "message": "Invalid payload.",
+    "status": "error"
+}
+```
+➡ No file part in request
+```
+{
+    "message": "No file part.",
+    "status": "fail"
+}
+```
+➡ No file provided
+```
+{
+    "message": "No selected file.",
+    "status": "fail"
+}
+```
+➡ File extension forbidden
+```
+{
+    "message": "File extension not allowed.",
+    "status": "fail"
+}
+```
+➡ Existing file with the same title
+```
+{
+    "message": "No selected file.",
+    "status": "Sorry. A text with the same title already exists."
+}
+```
+
+## delete a corpus text 🔒
+_**Description**_ : _Delete a text from a corpus_  
+ **[DELETE]**  `/api/corpus/{textId}`
+
+_**Parameters**_  
+
+| Name     | Type    | Description   |
+| ------   | ------- | ------------- |
+| textId   | integer | Category ID   |
+
+_**Responses**_
+* 200
+```
+{
+    "message": "Corpus text 10 deleted.",
+    "status": "success"
+}
+```   
+* 400
+```
+{
+    "message": "Invalid payload.",
+    "status": "error"
+}
+```
+* 401
+```
+{
+    "message": "You do not have permission to delete this category.",
+    "status": "error"
+}
+```
+* 404
+```
+{
+    "message": "Text 4 does not exist.",
     "status": "error"
 }
 ```
