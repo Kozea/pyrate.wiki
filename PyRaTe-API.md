@@ -18,7 +18,7 @@
 # Users
 ## get users
 _**Description**_ : _List all users_  
-**[GET]**  `/api/users`
+:unlock: **[GET]**  `/api/users`
 
 _**Parameters**_  
 _None_
@@ -43,7 +43,7 @@ _**Responses**_
 
 ## get a user
 _**Description**_ : _Get a user from an id_  
-**[GET]**  `/api/users/{userId}`
+:unlock: **[GET]**  `/api/users/{userId}`
 
 _**Parameters**_  
 
@@ -74,7 +74,7 @@ _**Responses**_
 # Others
 ## ping
 _**Description**_ : _Just a sanity check_  
-**[GET]**  `/api/ping`
+:unlock: **[GET]**  `/api/ping`
 
 _**Parameters**_  
 
