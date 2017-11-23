@@ -1,5 +1,10 @@
 **_This page describes the Pyrate API._**
 
+All data is sent and received as JSON.  
+Some routes need an authorization (:lock:).  
+The **Authorization** header value should be `Bearer <JWT>`.  
+The token is provided by `register` or `login` routes.
+
 # API
 * [Users](PyRaTe-API#users)
     * [get all users](PyRaTe-API#get-users)
@@ -157,9 +162,9 @@ _**Responses**_
 }
 ```   
 
-## logout
+## logout :lock: 
 _**Description**_ : _Log out_  
-:lock: **[GET]**  `/api/auth/logout`
+**[GET]**  `/api/auth/logout`
 
 _**Parameters**_  
 
