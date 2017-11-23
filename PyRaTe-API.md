@@ -217,6 +217,7 @@ _**Responses**_
     "data": {
         "algorithmes": [
             {
+                "id": 1,
                 "label": "markovify",
                 "training": {
                     "category_id": 1,
@@ -224,6 +225,7 @@ _**Responses**_
                 }
             },
             {
+                "id": 2,
                 "label": "MarkovChain",
                 "training": null
             }
