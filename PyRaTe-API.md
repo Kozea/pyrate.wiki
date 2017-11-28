@@ -23,7 +23,8 @@ Some routes need an authorization (🔒):
     * [update a category 🔒](PyRaTe-API#update-a-category-)
     * [delete a category 🔒](PyRaTe-API#delete-a-category-)
 * [Corpus](PyRaTe-API#corpus)
-    * [get corpus](PyRaTe-API#get-corpus)
+    * [get all corpus texts](PyRaTe-API#get-all-corpus-texts)
+    * [get texts for a corpus](PyRaTe-API#get-texts-for-a-corpus)
     * [add a corpus text 🔒](PyRaTe-API#add-a-corpus-text-)
     * [delete a corpus text 🔒](PyRaTe-API#delete-a-corpus-text-)
 * [Train](PyRaTe-API#train)
@@ -413,8 +414,8 @@ _**Responses**_
 ```
 
 # Corpus
-## get corpus
-_**Description**_ : _List all corpus text_  
+## get all corpus texts
+_**Description**_ : _List all texts for all corpuses_  
 **[GET]**  `/api/corpus`
 
 _**Parameters**_  
@@ -438,7 +439,41 @@ _**Responses**_
     "status": "success"
 }
 ``` 
+## get texts for a corpus
+_**Description**_ : _List all texts for a given corpus category_  
+**[GET]**  `/api/corpus/cat/{cat_id}`
 
+_**Parameters**_  
+
+| Name   | Type    | Description |
+| ------ | ------- | ----------- |
+| cat Id | integer | Category ID |
+
+
+_**Responses**_
+* 200
+```
+{
+    "data": {
+        "text": [
+            {
+                "owner": 1,
+                "creation_date": "Thu, 23 Nov 2017 09:31:28 GMT",
+                "id": 1,
+                "title": "Les Misérables, Tome 1"
+            }
+        ]
+    },
+    "status": "success"
+}
+``` 
+* 404
+```
+{
+    "message": "Category does not exist",
+    "status": "fail"
+}
+```
 ## add a corpus text 🔒
 _**Description**_ : _Add a text to a corpus category_  
  **[POST]**  `/api/corpus`
