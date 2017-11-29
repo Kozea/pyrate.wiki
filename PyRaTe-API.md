@@ -252,15 +252,17 @@ _**Responses**_
         "categories": [
             {
                 "id": 1,
-                "label": "romans"
+                "is_private": false,
+                "label": "Romans",
+                "owner_id": 1,
+                "owner_username": "admin"
             },
             {
                 "id": 2,
-                "label": "articles"
-            },
-            {
-                "id": 3,
-                "label": "rapports"
+                "is_private": false,
+                "label": "Articles",
+                "owner_id": 2,
+                "owner_username": "sam"
             }
         ]
     },
@@ -283,7 +285,10 @@ _**Responses**_
 ```
 {
     "data": {
-        "label": "romans"
+        "is_private": false,
+        "label": "Romans",
+        "owner_id": 1,
+        "owner_username": "admin"
     },
     "status": "success"
 }
@@ -426,13 +431,30 @@ _**Responses**_
 ```
 {
     "data": {
-        "text": [
+        "texts": [
             {
-                "owner": 1,
                 "category_id": 1,
-                "creation_date": "Thu, 23 Nov 2017 09:31:28 GMT",
+                "creation_date": "Wed, 29 Nov 2017 10:43:34 GMT",
                 "id": 1,
-                "title": "Les Misérables, Tome 1"
+                "owner_id": 1,
+                "owner_username": "admin",
+                "title": "Les Misérables Tome 1"
+            },
+            {
+                "category_id": 1,
+                "creation_date": "Wed, 29 Nov 2017 10:47:22 GMT",
+                "id": 2,
+                "owner_id": 1,
+                "owner_username": "admin",
+                "title": "Notre Dame de Paris"
+            },
+            {
+                "category_id": 2,
+                "creation_date": "Wed, 29 Nov 2017 13:02:05 GMT",
+                "id": 3,
+                "owner_id": 2,
+                "owner_username": "sam",
+                "title": "Articles 1"
             }
         ]
     },
@@ -455,12 +477,20 @@ _**Responses**_
 ```
 {
     "data": {
-        "text": [
+        "texts": [
             {
-                "owner": 1,
-                "creation_date": "Thu, 23 Nov 2017 09:31:28 GMT",
+                "creation_date": "Wed, 29 Nov 2017 10:43:34 GMT",
                 "id": 1,
-                "title": "Les Misérables, Tome 1"
+                "owner_id": 1,
+                "owner_username": "admin",
+                "title": "Les Misérables Tome 1"
+            },
+            {
+                "creation_date": "Wed, 29 Nov 2017 10:47:22 GMT",
+                "id": 2,
+                "owner_id": 1,
+                "owner_username": "admin",
+                "title": "Notre Dame"
             }
         ]
     },
@@ -533,6 +563,13 @@ _**Responses**_
     "status": "Sorry. A text with the same title already exists."
 }
 ```
+* 401
+```
+{
+    "message": "You do not have permission to add a text in this category.",
+    "status": "error"
+}
+```
 
 ## delete a corpus text 🔒
 _**Description**_ : _Delete a text from a corpus_  
@@ -562,7 +599,7 @@ _**Responses**_
 * 401
 ```
 {
-    "message": "You do not have permission to delete this category.",
+    "message": "You do not have permission to delete this text.",
     "status": "error"
 }
 ```
