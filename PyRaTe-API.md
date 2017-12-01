@@ -714,7 +714,7 @@ _**Responses**_
 ➡ No result
 ```
 {
-    "message": "No result, maybe the model must be re-trained.",
+    "message": "No result, maybe the model must be re-trained and\or the corpus must be adjusted.",
     "status": "fail"
 }
 ```  
