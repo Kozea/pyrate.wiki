@@ -218,14 +218,18 @@ _**Responses**_
     "data": {
         "algorithmes": [
             {
+                "default_param": "phrases",
+                "default_param_value": 5,
                 "id": 1,
                 "label": "markovify",
                 "training": {
                     "category_id": 1,
-                    "last_train": "Thu, 23 Nov 2017 09:51:46 GMT"
+                    "last_train": "Fri, 01 Dec 2017 10:24:24 GMT"
                 }
             },
             {
+                "default_param": "mots",
+                "default_param_value": 50,
                 "id": 2,
                 "label": "MarkovChain",
                 "training": null
@@ -668,11 +672,11 @@ _**Description**_ : _generate a text by the selected model for a selected catego
 
 _**Parameters**_  
 
-| Name          | Type    | Description                  |
-| ------------- | ------- | ---------------------------- |
-| algo          | string  | Name of selected algorithm   |
-| category_id   | integer | Category ID                  |
-
+| Name          | Type    | Description                                |
+| ------------- | ------- | ------------------------------------------ |
+| algo          | string  | Name of selected algorithm                 |
+| category_id   | integer | Category ID                                |
+| length        | integer | Length*of generated text (not mandatory)   |
 
 _**Responses**_
 * 200
